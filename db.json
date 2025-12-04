@@ -1,0 +1,66 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "laura@helpdesk.com",
+      "password": "$2b$10$a.aw7CmyoS7jJRdpXLbknO8uBXt79eGBhrGUPDzyxR8xw4wR5CiR6",
+      "role": "agent",
+      "createdAt": "2025-12-04T20:23:03.380Z"
+    },
+    {
+      "id": 2,
+      "email": "juan@helpdesk.com",
+      "password": "$2b$10$3MtqUaAWOfE5XEF20en.xux2jiaxUSosmSsTThe5HIOlnQjjDManW",
+      "role": "dispatcher",
+      "createdAt": "2025-12-04T20:24:11.236Z"
+    },
+    {
+      "id": 2,
+      "email": "jose@helpdesk.com",
+      "password": "$2b$10$hjDVd0wI2mxaONEDcWG0XeR1ipGgZaba7S.64yzL7fjYJoB92bpES",
+      "role": "resolutor",
+      "createdAt": "2025-12-04T20:25:25.211Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "full_name": "Hermanos Nazario",
+      "telephone": "+34 600 000 000"
+    }
+  ],
+  "incidents_log": [
+    {
+      "id": 1,
+      "incidents_id": 1,
+      "title": "Sobremesa no enciende",
+      "descriptiont": "El equipo de sobremesa no enciende al pulsar el botón",
+      "status": "abierto",
+      "category": "hardware",
+      "customer_id": 1,
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "date_time": "2024-06-15T10:00:00Z",
+      "priority": "alta",
+      "comments": "",
+      "id_user_comment": "",
+      "id_role_comment": ""
+    }
+  ],
+  "incidents": [
+    {
+      "id": 1,
+      "title": "Sobremesa no enciende",
+      "descriptiont": "El equipo de sobremesa no enciende al pulsar el botón",
+      "status": "abierto",
+      "category": "hardware",
+      "customer_id": 1,
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "date_time": "2024-06-15T10:00:00Z",
+      "priority": "alta"
+    }
+  ]
+}
