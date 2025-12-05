@@ -76,13 +76,24 @@ export class CommunServices {
     let filtered = this._incidents();
 
     let userId = this.authServices.userId();
-    
-    if(userId) {
-      filtered = filtered.filter(i => i.agent_id===userId)
-    }
+    let role = this.authServices.userRole();
 
-    if (this._filterStatus()) {
-      filtered = filtered.filter(i => i.status === this._filterStatus())
+    switch(role) {
+      case 'agent':
+        if(userId) {
+          filtered = filtered.filter(i => i.agent_id === userId);
+        }
+        break;
+/*       case 'dispatcher':
+        if(userId) {
+          filtered = filtered.filter(i => i.dispatcher_id === userId);
+        }
+        break; */
+      case 'resolutor':
+        if(userId) {
+          filtered = filtered.filter(i => i.resolutor_id === userId);
+        }
+        break;
     }
 
     if (this._filterPriority()) {
@@ -91,6 +102,10 @@ export class CommunServices {
 
     if (this._filterCategory()) {
       filtered = filtered.filter(i => i.category === this._filterCategory())
+    }
+
+    if (this._filterStatus()) {
+      filtered = filtered.filter(i => i.status === this._filterStatus())
     }
 
     return filtered;
