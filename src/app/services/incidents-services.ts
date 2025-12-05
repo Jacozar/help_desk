@@ -18,7 +18,8 @@ export class IncidentsServices {
     return this.http.get<Incident[]>(this.apiURL)
   }
 
-  getIncidentById() {
+  getIncidentById(id: number): Observable<Incident> {
+    return this.http.get<Incident>(`${this.apiURL}/${id}`);
 
   }
   

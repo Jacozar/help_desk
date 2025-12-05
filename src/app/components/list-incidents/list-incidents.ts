@@ -2,26 +2,27 @@ import { Component, computed, OnInit, signal } from '@angular/core';
 import { IncidentsServices } from '../../services/incidents-services';
 import { AuthServices } from '../../services/auth-services';
 import { Incident } from '../../models/incident';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-list-incidents',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './list-incidents.html',
   styleUrl: './list-incidents.css',
 })
 export class ListIncidents implements OnInit {
 
   constructor(
-    public incidentService: IncidentsServices,
+    private incidentService: IncidentsServices,
     private authService: AuthServices
 
   ) { }
 
   // Signals privados
-  _incidents = signal<Incident[]>([])
-  _incident = signal<Incident | null>(null)
-  _loading = signal<boolean>(false)
-  _error = signal<string | null>(null)
+  private _incidents = signal<Incident[]>([])
+  private _incident = signal<Incident | null>(null)
+  private _loading = signal<boolean>(false)
+  private _error = signal<string | null>(null)
 
   // Signal públicos
   public readonly incidents = this._incidents.asReadonly();

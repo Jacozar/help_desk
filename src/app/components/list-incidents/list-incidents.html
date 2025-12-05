@@ -1,5 +1,12 @@
-<p>Lista actual de incidencias</p>
+<hr>
+<h3>Lista actual de incidencias</h3>
 
+@if(loading()) {
+<div>Cargando incodencias...</div>
+}
+@if(error()) {
+<div style="color: red">{{error()}}</div>
+}
 <table>
     <thead>
         <tr>
@@ -10,20 +17,21 @@
             <th>proridad</th>
             <th>fecha</th>
             <th>id cliente</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
         @for(incident of incidents(); track incident.id) {
-            <tr>
-                <td>{{incident.id}}</td>
-                <td>{{incident.title}}</td>
-                <td>{{incident.category}}</td>
-                <td>{{incident.status}}</td>
-                <td>{{incident.priority}}</td>
-                <td>{{incident.date_time}}</td>           
-                <td>{{incident.customer_id}}</td>
-
-            </tr>
+        <tr>
+            <td>{{incident.id}}</td>
+            <td>{{incident.title}}</td>
+            <td>{{incident.category}}</td>
+            <td>{{incident.status}}</td>
+            <td>{{incident.priority}}</td>
+            <td>{{incident.date_time}}</td>
+            <td>{{incident.customer_id}}</td>
+            <td><button [routerLink]="['/detail',incident.id]">ver detalle</button></td>
+        </tr>
         }
     </tbody>
 </table>

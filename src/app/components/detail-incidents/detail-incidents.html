@@ -1,1 +1,21 @@
-<p>detail-incidents works!</p>
+<hr>
+<h3>Incidencia Id:{{incident()?.id}}</h3>
+
+@if(loading()) {
+    <div>Cargando detalle de la incidencia....</div>
+}
+
+@if(error()) {
+    <div style="color: red">Error cargado detalle de la incidencia</div>
+}
+<p><strong>Título: </strong>{{incident()?.title}}</p>
+<p><strong>Descripción: </strong>{{incident()?.descriptiont}}</p>
+<p><strong>Categoría: </strong>{{incident()?.category}}</p>
+<p><strong>Pridoridad: </strong>{{incident()?.priority}}</p>
+<p><strong>Cliente Id: </strong>{{customer()?.id}} </p>
+<p><strong>Cliente Razón Social: </strong>{{customer()?.full_name}} </p>
+<p><strong>Cliente Contacto:</strong> {{customer()?.telephone}} </p>
+<hr>
+
+
+
