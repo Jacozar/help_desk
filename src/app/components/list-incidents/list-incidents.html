@@ -1,1 +1,29 @@
-<p>list-incidents works!</p>
+<p>Lista actual de incidencias</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>titulo</th>
+            <th>categoria</th>
+            <th>estado</th>
+            <th>proridad</th>
+            <th>fecha</th>
+            <th>id cliente</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(incident of incidents(); track incident.id) {
+            <tr>
+                <td>{{incident.id}}</td>
+                <td>{{incident.title}}</td>
+                <td>{{incident.category}}</td>
+                <td>{{incident.status}}</td>
+                <td>{{incident.priority}}</td>
+                <td>{{incident.date_time}}</td>           
+                <td>{{incident.customer_id}}</td>
+
+            </tr>
+        }
+    </tbody>
+</table>
