@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class CustomerService {
-    apiURL='  http://localhost:3000/customers'
+    private apiURL='http://localhost:3000/customers'
 
   constructor(
     private http: HttpClient

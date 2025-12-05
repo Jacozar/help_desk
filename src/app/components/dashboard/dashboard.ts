@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { IncidentsServices } from '../../services/incidents-services';
+import { CommunServices } from '../../services/commun-services';
 
 @Component({
   selector: 'app-dashboard',
@@ -10,12 +11,11 @@ import { IncidentsServices } from '../../services/incidents-services';
 export class Dashboard implements OnInit {
 
   constructor(
-    public incedentService: IncidentsServices 
-
+    public communServices: CommunServices
   ) { }
-  ngOnInit(): void {
-    
 
+  ngOnInit(): void {
+    this.communServices.loadIncidents();
   }
 
 }

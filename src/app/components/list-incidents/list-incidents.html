@@ -1,12 +1,48 @@
 <hr>
 <h3>Lista actual de incidencias</h3>
-
 @if(communServices.loading()) {
 <div>Cargando incodencias...</div>
 }
 @if(communServices.error()) {
 <div style="color: red">{{communServices.error()}}</div>
 }
+<label for="prioridad"><strong>Prioridad </strong></label>
+<select id="priority" [value]="communServices.filterPriority() || ''"
+    (change)="communServices.setFilterPriority($event)">
+    <option value="">todos</option>
+    <option value="baja">baja</option>
+    <option value="media">media</option>
+    <option value="alta">alta</option>
+</select>
+<br>
+
+<label for="status"><strong>Estado</strong></label>
+<select id="status"
+[value]="communServices.filterStatus() || ''"
+(change)="communServices.setFilterStatus($event )">
+    <option value="">todos</option>
+    <option value="abierto">abierto</option>
+    <option value="asignado">asignado</option>
+    <option value="en curso">en curso</option>
+    <option value="resuelto">resuelto</option>
+    <option value="cerrado">cerrado</option>
+</select>
+<br>
+
+<label for="category"><strong>Categoria</strong></label>
+<select id="category"
+[value]="communServices.filterCategory() || ''"
+(change)="communServices.setFilterCategory($event )">
+    <option value="">todos</option>
+    <option value="hardware">hardware</option>
+    <option value="sofware">software</option>
+    <option value="red">red</option>
+    <option value="acceso">acceso</option>
+    <option value="sistema">sistema</option>
+</select>
+<br>
+<button (click)="communServices.resetFilters()">Quitar filtros</button>
+
 <table>
     <thead>
         <tr>
@@ -21,7 +57,7 @@
         </tr>
     </thead>
     <tbody>
-        @for(incident of communServices.incidents(); track incident.id) {
+        @for(incident of communServices.filterIncidents(); track incident.id) {
         <tr>
             <td>{{incident.id}}</td>
             <td>{{incident.title}}</td>

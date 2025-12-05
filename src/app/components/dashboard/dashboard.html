@@ -1,1 +1,9 @@
-<p>dashboard works!</p>
+<h3>Resumen</h3>
+<p>
+    <strong>Abiertas: </strong>{{communServices.openIncidents()}} |
+    <strong>Asignadas: </strong>{{communServices.asignedIncidents()}} |
+    <strong>En proceso: </strong>{{communServices.inProgressIncidents()}} |
+    <strong>Resueltas: </strong>{{communServices.solvedIncidents()}} |
+    <strong>cerradas: </strong>{{communServices.closedIncidents()}}
+</p>
+<p>Total <strong>{{communServices.totalIncidents()}}</strong> indiencias</p>

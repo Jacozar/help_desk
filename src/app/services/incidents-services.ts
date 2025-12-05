@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class IncidentsServices {
-  apiURL='  http://localhost:3000/incidents'
+  private apiURL='  http://localhost:3000/incidents'
 
   constructor(
     private http: HttpClient

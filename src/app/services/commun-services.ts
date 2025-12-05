@@ -4,6 +4,8 @@ import { AuthServices } from './auth-services';
 import { CustomerService } from './customers_services';
 import { Incident } from '../models/incident';
 import { Customer } from '../models/customer';
+import { UserServices } from './user-services';
+import { User } from '../models/user';
 
 @Injectable({
   providedIn: 'root',
@@ -23,8 +25,9 @@ export class CommunServices {
 
   constructor(
     private incidentService: IncidentsServices,
-    private customerService: CustomerService
-  ) { }
+    private customerService: CustomerService,
+    private authServices: AuthServices,
+    private userServices: UserServices  ) { }
 
 
   // Signals privados
@@ -33,6 +36,15 @@ export class CommunServices {
   private _loading = signal<boolean>(false)
   private _error = signal<string | null>(null)
   private _customer = signal<Customer | null>(null);
+  private _user = signal<User | null>(null)
+  private _dispatcher = signal<User | null>(null);
+  private _resolutor = signal<User | null>(null);
+  private _agent = signal<User | null>(null);
+
+  // Singals para uso de filters
+  private _filterStatus = signal<string | null>(null)
+  private _filterPriority = signal<string | null>(null)
+  private _filterCategory = signal<string | null>(null)
 
   // Signal públicos
   public readonly incidents = this._incidents.asReadonly();
@@ -40,11 +52,72 @@ export class CommunServices {
   public readonly loading = this._loading.asReadonly();
   public readonly error = this._error.asReadonly();
   public readonly customer = this._customer.asReadonly();
+  public readonly user = this._user.asReadonly();
+  public readonly dispatcher = this._dispatcher.asReadonly();
+  public readonly resolutor = this._resolutor.asReadonly();
+  public readonly agent = this._agent.asReadonly();
+
+  //signals de filtros
+  public readonly filterStatus = this._filterStatus.asReadonly()
+  public readonly filterPriority = this._filterPriority.asReadonly()
+  public readonly filterCategory = this._filterCategory.asReadonly();
 
   // Computed
   public totalIncidents = computed(() => this._incidents().length)
 
+  public openIncidents = computed(() => this._incidents().filter(i => i.status === 'abierto').length)
+  public asignedIncidents = computed(() => this._incidents().filter(i => i.status === 'asignado').length)
+  public inProgressIncidents = computed(() => this._incidents().filter(i => i.status === 'en_proceso').length)
+  public solvedIncidents = computed(() => this._incidents().filter(i => i.status === 'resuelto').length)
+  public closedIncidents = computed(() => this._incidents().filter(i => i.status === 'cerrado').length)
 
+  // Computed para filtrado
+  public filterIncidents = computed(() => {
+    let filtered = this._incidents();
+
+    let userId = this.authServices.userId();
+    
+    if(userId) {
+      filtered = filtered.filter(i => i.agent_id===userId)
+    }
+
+    if (this._filterStatus()) {
+      filtered = filtered.filter(i => i.status === this._filterStatus())
+    }
+
+    if (this._filterPriority()) {
+      filtered = filtered.filter(i => i.priority === this._filterPriority())
+    }
+
+    if (this._filterCategory()) {
+      filtered = filtered.filter(i => i.category === this._filterCategory())
+    }
+
+    return filtered;
+  });
+
+
+
+  resetFilters() {
+    this._filterPriority.set(null);
+    this._filterStatus.set(null);
+    this._filterCategory.set(null);
+  }
+
+  setFilterStatus(event: any) {
+    const value = event.target.value;
+    this._filterStatus.set(value || null);
+  }
+
+  setFilterPriority(event: any) {
+    const value = event.target.value;
+    this._filterPriority.set(value || null);
+  }
+
+  setFilterCategory(event: any) {
+    const value = event.target.value;
+    this._filterCategory.set(value || null);
+  }
 
   loadIncidents() {
     this._loading.set(false);
@@ -64,6 +137,8 @@ export class CommunServices {
   }
 
   loadIncidentById(id: number) {
+    this._loading.set(false);
+    this._error.set(null);
     this.incidentService.getIncidentById(id).subscribe({
       next: (loadedIncident) => {
         this._incident.set(loadedIncident);
@@ -80,7 +155,10 @@ export class CommunServices {
     })
   }
 
-  loadCustomerById(id: number) {
+
+ loadCustomerById(id: number) {
+    this._loading.set(false);
+    this._error.set(null);
     this.customerService.getCustomerById(id).subscribe({
       next: (loadedCustomer) => {
         this._customer.set(loadedCustomer);
@@ -94,5 +172,20 @@ export class CommunServices {
     })
   }
 
+  loadUserUserId(id: number) {
+    this._loading.set(false);
+    this._error.set(null);
+    this.userServices.getUserById(id).subscribe({
+      next: (user) => {
+        this._agent.set(user);
+        this._loading.set(false);
+      }
+      ,error: (err) => {
+        this._error.set('Error cargando usuario');
+        console.error('Error cargando usuario: ', err);
+        this._loading.set(false);
+      }
+    })
+  }
 
 }
