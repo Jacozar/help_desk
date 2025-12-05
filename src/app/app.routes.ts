@@ -11,9 +11,9 @@ export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
     { path: 'login', component: Login },
     { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
-    { path: 'list', component: ListIncidents, canActivate: [authGuard] },
-    { path: 'detail/:id', component: DetailIncidents, canActivate: [authGuard] },
-    { path: 'asign/:id', component: AsingIncidents, canActivate: [dispatcherGuard] },
-    { path: 'resolve/:id', component: ResolveIncidents, canActivate: [resolutorGuard]},
+    { path: 'incidents', component: ListIncidents, canActivate: [authGuard] },
+    { path: 'detailIncidents/:id', component: DetailIncidents, canActivate: [authGuard] },
+    { path: 'asignIncidents/:id', component: AsingIncidents, canActivate: [dispatcherGuard] },
+    { path: 'resolveIncidents/:id', component: ResolveIncidents, canActivate: [resolutorGuard]},
     { path: '**', redirectTo:'/login', pathMatch: 'full'}
 ];
