@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { IncidentsServices } from '../../services/incidents-services';
 
 @Component({
   selector: 'app-dashboard',
@@ -6,6 +7,15 @@ import { Component } from '@angular/core';
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
-export class Dashboard {
+export class Dashboard implements OnInit {
+
+  constructor(
+    public incedentService: IncidentsServices 
+
+  ) { }
+  ngOnInit(): void {
+    
+
+  }
 
 }

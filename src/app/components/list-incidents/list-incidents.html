@@ -1,11 +1,11 @@
 <hr>
 <h3>Lista actual de incidencias</h3>
 
-@if(loading()) {
+@if(communServices.loading()) {
 <div>Cargando incodencias...</div>
 }
-@if(error()) {
-<div style="color: red">{{error()}}</div>
+@if(communServices.error()) {
+<div style="color: red">{{communServices.error()}}</div>
 }
 <table>
     <thead>
@@ -21,7 +21,7 @@
         </tr>
     </thead>
     <tbody>
-        @for(incident of incidents(); track incident.id) {
+        @for(incident of communServices.incidents(); track incident.id) {
         <tr>
             <td>{{incident.id}}</td>
             <td>{{incident.title}}</td>
