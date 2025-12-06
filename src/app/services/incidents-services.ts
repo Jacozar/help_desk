@@ -22,5 +22,17 @@ export class IncidentsServices {
     return this.http.get<Incident>(`${this.apiURL}/${id}`);
 
   }
+
+  createIncident(newIncident: Incident): Observable<Incident>{
+    return this.http.post<Incident>(this.apiURL, newIncident);
+  }
+
+  updateIncident(id: number, updatedIncident: Incident): Observable<Incident>{
+    return this.http.patch<Incident>(`${this.apiURL}/${id}`, updatedIncident);
+  }
+
+  deleteIncident(id: number): Observable<Incident>{
+    return this.http.delete<Incident>(`${this.apiURL}/${id}`)
+  }
   
 }

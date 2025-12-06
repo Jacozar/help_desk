@@ -33,13 +33,16 @@ export class CommunServices {
   // Signals privados
   private _incidents = signal<Incident[]>([])
   private _incident = signal<Incident | null>(null)
+
   private _loading = signal<boolean>(false)
   private _error = signal<string | null>(null)
+
   private _customer = signal<Customer | null>(null);
   private _user = signal<User | null>(null)
-  private _dispatcher = signal<User | null>(null);
+
+/*   private _dispatcher = signal<User | null>(null);
   private _resolutor = signal<User | null>(null);
-  private _agent = signal<User | null>(null);
+  private _agent = signal<User | null>(null); */
 
   // Singals para uso de filters
   private _filterStatus = signal<string | null>(null)
@@ -53,9 +56,9 @@ export class CommunServices {
   public readonly error = this._error.asReadonly();
   public readonly customer = this._customer.asReadonly();
   public readonly user = this._user.asReadonly();
-  public readonly dispatcher = this._dispatcher.asReadonly();
+/*   public readonly dispatcher = this._dispatcher.asReadonly();
   public readonly resolutor = this._resolutor.asReadonly();
-  public readonly agent = this._agent.asReadonly();
+  public readonly agent = this._agent.asReadonly(); */
 
   //signals de filtros
   public readonly filterStatus = this._filterStatus.asReadonly()
@@ -121,17 +124,17 @@ export class CommunServices {
 
   setFilterStatus(event: any) {
     const value = event.target.value;
-    this._filterStatus.set(value || null);
+    this._filterStatus.set(value);
   }
 
   setFilterPriority(event: any) {
     const value = event.target.value;
-    this._filterPriority.set(value || null);
+    this._filterPriority.set(value);
   }
 
   setFilterCategory(event: any) {
     const value = event.target.value;
-    this._filterCategory.set(value || null);
+    this._filterCategory.set(value);
   }
 
   loadIncidents() {
@@ -192,7 +195,7 @@ export class CommunServices {
     this._error.set(null);
     this.userServices.getUserById(id).subscribe({
       next: (user) => {
-        this._agent.set(user);
+        this._user.set(user);
         this._loading.set(false);
       }
       ,error: (err) => {
