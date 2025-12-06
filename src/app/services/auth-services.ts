@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, Injectable, signal } from '@angular/core';
-import { catchError, tap } from 'rxjs';
+import { catchError, tap, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -41,8 +41,9 @@ export class AuthServices {
 
   // COMPUTEDS
   public isLoggedIn = computed(() => this._accessToken() !== null);
-  public userId = computed(() => this._user() ? this._user()!.id : null);
-  public userRole = computed(() => this._user() ? this._user()!.role : null);
+  public userId = computed(() => this._user() ? this._user()!.id : null); // recordemos que en este caso _user contiene id, mail y role 
+  public userRole = computed(() => this._user() ? this._user()!.role : null); // pero esto dependerá de lo que nos entregue el backend
+  public userMail = computed(()=>this._user()? this._user()?.email: null);
 
   constructor(
     private httpClient: HttpClient
@@ -52,7 +53,7 @@ export class AuthServices {
     const user = localStorage.getItem(this.USER_KEY);
     if (token && user) {
       this._accessToken.set(token);
-      this._user.set(JSON.parse(user));
+      this._user.set(JSON.parse(user)); // convertir el string JSON de vuelta a objeto
     }
   }
 
@@ -71,7 +72,11 @@ export class AuthServices {
         catchError(err => {
           this._accessToken.set(null);
           this._user.set(null);
-          throw new Error("Error de autenticación: " + err.message); // Re-lanzar el error para que pueda ser manejado por el componente que llama
+          //opcional por grantizar más seguridad
+          localStorage.removeItem(this.TOKEN_KEY);
+          localStorage.removeItem(this.USER_KEY);
+
+          return throwError (()=>new Error('Error de autenticación: ',err))
         })
       ); 
   }
