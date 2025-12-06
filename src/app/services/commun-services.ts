@@ -27,7 +27,7 @@ export class CommunServices {
     private incidentService: IncidentsServices,
     private customerService: CustomerService,
     private authServices: AuthServices,
-    private userServices: UserServices  ) { }
+    private userServices: UserServices) { }
 
 
   // Signals privados
@@ -40,14 +40,15 @@ export class CommunServices {
   private _customer = signal<Customer | null>(null);
   private _user = signal<User | null>(null)
 
-/*   private _dispatcher = signal<User | null>(null);
-  private _resolutor = signal<User | null>(null);
-  private _agent = signal<User | null>(null); */
+  /*   private _dispatcher = signal<User | null>(null);
+    private _resolutor = signal<User | null>(null);
+    private _agent = signal<User | null>(null); */
 
   // Singals para uso de filters
   private _filterStatus = signal<string | null>(null)
   private _filterPriority = signal<string | null>(null)
   private _filterCategory = signal<string | null>(null)
+  private _filterTerm = signal<string | null>(null)
 
   // Signal públicos
   public readonly incidents = this._incidents.asReadonly();
@@ -56,14 +57,15 @@ export class CommunServices {
   public readonly error = this._error.asReadonly();
   public readonly customer = this._customer.asReadonly();
   public readonly user = this._user.asReadonly();
-/*   public readonly dispatcher = this._dispatcher.asReadonly();
-  public readonly resolutor = this._resolutor.asReadonly();
-  public readonly agent = this._agent.asReadonly(); */
+  /*   public readonly dispatcher = this._dispatcher.asReadonly();
+    public readonly resolutor = this._resolutor.asReadonly();
+    public readonly agent = this._agent.asReadonly(); */
 
   //signals de filtros
   public readonly filterStatus = this._filterStatus.asReadonly()
   public readonly filterPriority = this._filterPriority.asReadonly()
   public readonly filterCategory = this._filterCategory.asReadonly();
+  public readonly filterTerm = this._filterTerm.asReadonly();
 
   // Computed
   public totalIncidents = computed(() => this._incidents().length)
@@ -81,19 +83,19 @@ export class CommunServices {
     let userId = this.authServices.userId();
     let role = this.authServices.userRole();
 
-    switch(role) {
+    switch (role) {
       case 'agent':
-        if(userId) {
+        if (userId) {
           filtered = filtered.filter(i => i.agent_id === userId);
         }
         break;
-/*       case 'dispatcher':
-        if(userId) {
-          filtered = filtered.filter(i => i.dispatcher_id === userId);
-        }
-        break; */
+      /*       case 'dispatcher':
+              if(userId) {
+                filtered = filtered.filter(i => i.dispatcher_id === userId);
+              }
+              break; */
       case 'resolutor':
-        if(userId) {
+        if (userId) {
           filtered = filtered.filter(i => i.resolutor_id === userId);
         }
         break;
@@ -111,6 +113,13 @@ export class CommunServices {
       filtered = filtered.filter(i => i.status === this._filterStatus())
     }
 
+    if (this._filterTerm()) {
+      filtered = filtered.filter(i =>
+        i.title.toLowerCase().includes(this._filterTerm()!.toLowerCase()) ||
+        i.descriptiont.toLowerCase().includes(this._filterTerm()!.toLowerCase())
+      )
+    }
+
     return filtered;
   });
 
@@ -120,6 +129,7 @@ export class CommunServices {
     this._filterPriority.set(null);
     this._filterStatus.set(null);
     this._filterCategory.set(null);
+    this._filterTerm.set(null);
   }
 
   setFilterStatus(event: any) {
@@ -135,6 +145,11 @@ export class CommunServices {
   setFilterCategory(event: any) {
     const value = event.target.value;
     this._filterCategory.set(value);
+  }
+
+  setSearchTerm(event: any) {
+    const value = event.target.value;
+    this._filterTerm.set(value);
   }
 
   loadIncidents() {
@@ -174,7 +189,7 @@ export class CommunServices {
   }
 
 
- loadCustomerById(id: number) {
+  loadCustomerById(id: number) {
     this._loading.set(false);
     this._error.set(null);
     this.customerService.getCustomerById(id).subscribe({
@@ -198,7 +213,7 @@ export class CommunServices {
         this._user.set(user);
         this._loading.set(false);
       }
-      ,error: (err) => {
+      , error: (err) => {
         this._error.set('Error cargando usuario');
         console.error('Error cargando usuario: ', err);
         this._loading.set(false);

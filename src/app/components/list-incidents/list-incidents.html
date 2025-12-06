@@ -42,6 +42,15 @@
 </select>
 <br>
 <button (click)="communServices.resetFilters()">Quitar filtros</button>
+<br>
+<label for="search">Buscar por título o descripcion: </label>
+<input 
+  id="search" 
+  type="search" 
+  placeholder="Escribe para buscar..." 
+  (input)="communServices.setSearchTerm($event)" 
+  [value]="communServices.filterTerm() || ''"
+>
 
 <table>
     <thead>
