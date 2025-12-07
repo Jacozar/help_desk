@@ -11,13 +11,14 @@
 <p><strong>Título: </strong>{{communServices.inciden()?.title}}</p>
 <p><strong>Descripción: </strong>{{communServices.inciden()?.descriptiont}}</p>
 <p><strong>Categoría: </strong>{{communServices.inciden()?.category}}</p>
-<p><strong>Pridoridad: </strong>{{communServices.inciden()?.priority}}</p>
+<p><strong>Prioridad: </strong>{{communServices.inciden()?.priority}}</p>
+<p><strong>Estado: </strong>{{communServices.inciden()?.status}}</p>
 <p><strong>Cliente Id: </strong>{{communServices.inciden()?.customer_id}} </p>
 <p><strong>Cliente Razón Social: </strong>{{communServices.customer()?.full_name}} </p>
 <p><strong>Cliente Contacto:</strong> {{communServices.customer()?.telephone}} </p>
-<p><strong>Creado por Id:{{communServices.inciden()?.agent_id}}</strong>  </p>
-<p><strong>Gestionado por Id: {{communServices.inciden()?.dispatcher_id}}</strong></p>
-<p><strong>Tratado por Id: {{communServices.inciden()?.resolutor_id}}</strong></p>
+<p><strong>Creado por Id:</strong>{{communServices.inciden()?.agent_id}} - {{communServices.agent()?.email}}</p>
+<p><strong>Gestionado por Id:</strong><strong></strong> {{communServices.inciden()?.dispatcher_id}} - {{communServices.dispatcher()?.email}}</p>
+<p><strong>Tratado por Id:</strong> {{communServices.inciden()?.resolutor_id}} - {{communServices.resolutor()?.email}}</p>
 <hr>
 <button [routerLink]="['/incidents']">volver al listado</button>
 

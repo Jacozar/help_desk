@@ -6,6 +6,8 @@ import { Incident } from '../models/incident';
 import { Customer } from '../models/customer';
 import { UserServices } from './user-services';
 import { User } from '../models/user';
+import { routes } from '../app.routes';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -27,7 +29,10 @@ export class CommunServices {
     private incidentService: IncidentsServices,
     private customerService: CustomerService,
     private authServices: AuthServices,
-    private userServices: UserServices) { }
+    private userServices: UserServices,
+    private router: Router
+  ) { }
+
 
 
   // Signals privados
@@ -40,9 +45,9 @@ export class CommunServices {
   private _customer = signal<Customer | null>(null);
   private _user = signal<User | null>(null)
 
-  /*   private _dispatcher = signal<User | null>(null);
-    private _resolutor = signal<User | null>(null);
-    private _agent = signal<User | null>(null); */
+  private _dispatcher = signal<User | null>(null);
+  private _resolutor = signal<User | null>(null);
+  private _agent = signal<User | null>(null);
 
   // Singals para uso de filters
   private _filterStatus = signal<string | null>(null)
@@ -57,9 +62,9 @@ export class CommunServices {
   public readonly error = this._error.asReadonly();
   public readonly customer = this._customer.asReadonly();
   public readonly user = this._user.asReadonly();
-  /*   public readonly dispatcher = this._dispatcher.asReadonly();
-    public readonly resolutor = this._resolutor.asReadonly();
-    public readonly agent = this._agent.asReadonly(); */
+  public readonly dispatcher = this._dispatcher.asReadonly();
+  public readonly resolutor = this._resolutor.asReadonly();
+  public readonly agent = this._agent.asReadonly();
 
   //signals de filtros
   public readonly filterStatus = this._filterStatus.asReadonly()
@@ -179,6 +184,15 @@ export class CommunServices {
 
         const customerId = loadedIncident.customer_id;
         this.loadCustomerById(customerId);
+
+        const agentId = loadedIncident.agent_id;
+        const dispatcherId = loadedIncident.dispatcher_id;
+        const resolutorId = loadedIncident.resolutor_id;
+
+        if(agentId) this.loadUserId(agentId);
+        if(dispatcherId) this.loadUserId(dispatcherId);
+        if(resolutorId) this.loadUserId(resolutorId);
+
       }
       , error: (err) => {
         this._error.set('Error al carga detalle de la incidencia');
@@ -205,13 +219,46 @@ export class CommunServices {
     })
   }
 
-  loadUserUserId(id: number) {
-    this._loading.set(false);
+  loadUserId(id: number) {
+    this._loading.set(true);
     this._error.set(null);
     this.userServices.getUserById(id).subscribe({
       next: (user) => {
         this._user.set(user);
         this._loading.set(false);
+
+        switch (user.role) {
+          case 'agent':
+            this._agent.set(user);
+            break
+
+          case 'dispatcher':
+            this._dispatcher.set(user);
+            break
+
+          case 'resolutor':
+            this._resolutor.set(user);
+            break
+        }
+        
+      }
+      , error: (err) => {
+        this._error.set('Error cargando usuario');
+        console.error('Error cargando usuario: ', err);
+        this._loading.set(false);
+      }
+    })
+  }
+
+  createIncident(newIncident: Incident) {
+    this._loading.set(true);
+    this._error.set(null);
+
+    this.incidentService.createIncident(newIncident).subscribe({
+      next: (response) => {
+        this._incidents.update(incidents => [...incidents, response]);
+        this._loading.set(false);
+        this.router.navigate(['/incidents']);
       }
       , error: (err) => {
         this._error.set('Error cargando usuario');

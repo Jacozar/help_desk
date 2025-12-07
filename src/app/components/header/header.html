@@ -4,6 +4,10 @@
 <nav>
     <button [routerLink]="['/dashboard']">cuadro de mando</button>
     <button [routerLink]="['/incidents']">lista de inciencias</button>
+    @if(authServices.userRole()==='agent') {
+    <button [routerLink]="['/create']">crear incidencia</button>
+    }
+
 </nav>
 
 

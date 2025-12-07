@@ -450,6 +450,45 @@
       "resolutor_id": 5,
       "date_time": "2024-06-27T14:15:00Z",
       "priority": "alta"
+    },
+    {
+      "title": "erwerwer",
+      "description": "rwerwerwerwerwer",
+      "status": "abierto",
+      "category": "hardware",
+      "customer_id": 1,
+      "priority": "alta",
+      "date_time": "2025-12-07T08:17:07.732Z",
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "id": 14
+    },
+    {
+      "title": "342342",
+      "description": "sdfsbdfrty  yerty ety ",
+      "status": "abierto",
+      "category": "hardware",
+      "customer_id": 1,
+      "priority": "media",
+      "date_time": "2025-12-07T08:18:29.832Z",
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "id": 15
+    },
+    {
+      "title": "sarwr ",
+      "description": " qwrqwrq qrqwrq r qwrq qrqqwr",
+      "status": "abierto",
+      "category": "hardware",
+      "customer_id": 1,
+      "priority": "alta",
+      "date_time": "2025-12-07T08:35:40.653Z",
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "id": 16
     }
   ]
 }

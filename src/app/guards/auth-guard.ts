@@ -25,11 +25,6 @@ export const dispatcherGuard: CanActivateFn = () => {
   const authServices = inject(AuthServices);
   const router = inject(Router);
 
-  if (!authServices.isLoggedIn()) {
-    router.navigate(['/login']);
-    return false;
-  }
-
   if (authServices.userRole() !== 'dispatcher') {
     router.navigate(['/dashboard']);
     return false;
@@ -37,16 +32,23 @@ export const dispatcherGuard: CanActivateFn = () => {
   return true
 };
 
+export const agentGuard: CanActivateFn =() => {
+  const authServices = inject(AuthServices);
+  const router = inject(Router);
+
+  if(authServices.userRole()!=='agent') {
+    router.navigate(['/dashboard']);
+    return false;
+  }
+  return true
+}
+
 
 export const resolutorGuard: CanActivateFn = () => {
 
   const authServices = inject(AuthServices);
   const router = inject(Router);
 
-  if (!authServices.isLoggedIn()) {
-    router.navigate(['/login']);
-    return false;
-  }
 
   if (authServices.userRole() !== 'resolutor') {
     router.navigate(['/dashboard']);

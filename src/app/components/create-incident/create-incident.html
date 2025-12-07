@@ -1,0 +1,97 @@
+<h3>Nueva Incidencia</h3>
+
+<form [formGroup]="incidentForm" (ngSubmit)="onSubmit()">
+    <label for="customer_id">Id Cliente</label>
+    <br>
+    <input id="customer_id" type="number" formControlName="customer_id" style="width: 10ch;">
+    
+    @if(incidentForm.get('customer_id')?.touched && incidentForm.get('customer_id')?.invalid) {
+    @if(incidentForm.get('customer_id')?.hasError('required')) {
+    <br>
+    <small style="color: red">Campo requerido</small>
+    }
+    @if(incidentForm.get('title')?.hasError('minlength')) {
+    <br>
+    <small style="color: red">Mínimo 5 caracteres</small>
+    }
+    }
+    <br><br>
+    <div> Razón Social: {{communServices.customer()?.full_name}}</div>
+    <div> Teléfono de Contacto: {{communServices.customer()?.telephone}}</div>
+    <br>
+    <label for="title">Título</label>
+    <br>
+    <input id="title" type="text" formControlName="title" style="width: 50ch;">
+    @if(incidentForm.get('title')?.touched && incidentForm.get('title')?.invalid) {
+    @if(incidentForm.get('title')?.hasError('required')) {
+    <br>
+    <small style="color: red">Campo requerido</small>
+    }
+    @if(incidentForm.get('title')?.hasError('minlength')) {
+    <br>
+    <small style="color: red">Mínimo 5 caracteres</small>
+    }
+    }
+    <br>
+
+    <label for="description">Descripcion</label>
+    <br>
+    <textarea id="description" formControlName="description" rows="5" cols="49ch"></textarea>
+    @if(incidentForm.get('description')?.touched && incidentForm.get('description')?.invalid) {
+    @if(incidentForm.get('description')?.hasError('required')) {
+    <br>
+    <small style="color: red">Campo requerido</small>
+    }
+    @if(incidentForm.get('description')?.hasError('minlength')) {
+    <br>
+    <small style="color: red">Mínimo 5 caracteres</small>
+    }
+    }
+
+    <br>
+    <label for="category">Categoria</label>
+    <br>
+    <select id="category" formControlName="category">
+        <option value="">-- Seleccione una categoría --</option>
+        <option value="acceso">acceso</option>
+        <option value="hardware">hardware</option>
+        <option value="red">red</option>
+        <option value="sistema">sistema</option>
+        <option value="software">software</option>
+        <option value="otros">otros</option>
+    </select>
+    @if(incidentForm.get('category')?.touched && incidentForm.get('category')?.invalid) {
+    @if(incidentForm.get('category')?.hasError('required')) {
+    <br>
+    <small style="color: red">Campo requerido</small>
+    }
+    }
+
+    <br>
+    <label for="priority">Prioridad</label>
+    <br>
+    <select id="priority" formControlName="priority">
+        <option value="">-- Seleccione la prioridad --</option>
+        <option value="baja">baja</option>
+        <option value="media">media</option>
+        <option value="alta">alta</option>
+    </select>
+    @if(incidentForm.get('priority')?.touched && incidentForm.get('priority')?.invalid) {
+    @if(incidentForm.get('priority')?.hasError('required')) {
+    <br>
+    <small style="color: red">Campo requerido</small>
+    }
+    }
+
+    <br>
+    <br>
+    <button type="submit">Guardar</button>
+    @if(communServices.loading()){
+    <div>Cargando...</div>
+    }
+    @if(communServices.error()) {
+        <div>{{communServices.error()}}</div>
+    }
+
+
+</form>
