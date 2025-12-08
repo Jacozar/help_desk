@@ -22,5 +22,5 @@
 <hr>
 <button [routerLink]="['/incidents']">volver al listado</button>
 
-
+<app-log-incidents [incidentId]="communServices.inciden()?.id || 0"></app-log-incidents>
 

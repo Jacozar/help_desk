@@ -1,6 +1,5 @@
 export interface Incident {
     id: number,
-    incidents_id: number,
     title: string,
     descriptiont: string,
     status: string,
@@ -12,6 +11,4 @@ export interface Incident {
     date_time: string,
     priority: string,
     comments: string,
-    id_user_comment: number,
-    id_role_comment: number,
 }

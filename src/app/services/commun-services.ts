@@ -8,6 +8,7 @@ import { UserServices } from './user-services';
 import { User } from '../models/user';
 import { routes } from '../app.routes';
 import { Router } from '@angular/router';
+import { IncidentLog } from '../models/incident-log';
 
 @Injectable({
   providedIn: 'root',
@@ -38,6 +39,7 @@ export class CommunServices {
   // Signals privados
   private _incidents = signal<Incident[]>([])
   private _incident = signal<Incident | null>(null)
+  private _incidentLogs = signal<IncidentLog[]>([])
 
   private _loading = signal<boolean>(false)
   private _error = signal<string | null>(null)
@@ -65,6 +67,7 @@ export class CommunServices {
   public readonly dispatcher = this._dispatcher.asReadonly();
   public readonly resolutor = this._resolutor.asReadonly();
   public readonly agent = this._agent.asReadonly();
+  public readonly incidentLogs = this._incidentLogs.asReadonly();
 
   //signals de filtros
   public readonly filterStatus = this._filterStatus.asReadonly()
@@ -189,9 +192,9 @@ export class CommunServices {
         const dispatcherId = loadedIncident.dispatcher_id;
         const resolutorId = loadedIncident.resolutor_id;
 
-        if(agentId) this.loadUserId(agentId);
-        if(dispatcherId) this.loadUserId(dispatcherId);
-        if(resolutorId) this.loadUserId(resolutorId);
+        if (agentId) this.loadUserId(agentId);
+        if (dispatcherId) this.loadUserId(dispatcherId);
+        if (resolutorId) this.loadUserId(resolutorId);
 
       }
       , error: (err) => {
@@ -204,7 +207,8 @@ export class CommunServices {
 
 
   loadCustomerById(id: number) {
-    this._loading.set(false);
+    this._customer.set(null);
+    this._loading.set(true);
     this._error.set(null);
     this.customerService.getCustomerById(id).subscribe({
       next: (loadedCustomer) => {
@@ -240,7 +244,7 @@ export class CommunServices {
             this._resolutor.set(user);
             break
         }
-        
+
       }
       , error: (err) => {
         this._error.set('Error cargando usuario');
@@ -258,6 +262,9 @@ export class CommunServices {
       next: (response) => {
         this._incidents.update(incidents => [...incidents, response]);
         this._loading.set(false);
+
+        this.createNewIncidentLog(response);
+
         this.router.navigate(['/incidents']);
       }
       , error: (err) => {
@@ -268,4 +275,63 @@ export class CommunServices {
     })
   }
 
+  createNewIncidentLog(newIncident: Incident, newComment?: string) {
+
+    this._loading.set(true)
+    this._error.set(null)
+
+    let commentsUser = 'Nueva incidencia creada'
+
+    if (newComment) {
+      commentsUser = newComment;
+    }
+
+    const userId = this.authServices.userId()
+    if (userId) this.loadUserId(userId);
+
+    const commentUser = this._user()?.email
+    const commentRole = this.authServices.userRole()
+
+
+
+    // Mucho cuidado con esta construcción
+    const newIncidentLog = {
+      ...newIncident,
+      incident_id: newIncident.id,
+      comments: commentsUser,
+      id_user_comment: commentUser || '',
+      id_role_comment: commentRole || ''
+    }
+
+    this.incidentService.createIncidentLog(newIncidentLog).subscribe({
+      next: (response) => {
+        this._loading.set(false);
+      }
+
+      , error: (err) => {
+        this._error.set('Error cargando incidencia en el histórico');
+        this._loading.set(false);
+      }
+    })
+
+  }
+
+  loadLogIncidentsById(id: number) {
+
+    this._loading.set(true);
+    this._error.set(null);
+    this.incidentService.getAllLogIncidentsById(id).subscribe({
+      next: (loadedIncidents) => {
+
+        this._incidentLogs.set(loadedIncidents);
+        this._loading.set(false)
+      }
+      , error: (err) => {
+        this._error.set('Error cargando histórico de la incidencia');
+        this._loading.set(false)
+      }
+
+    })
+
+  }
 }

@@ -4,7 +4,7 @@
     <label for="customer_id">Id Cliente</label>
     <br>
     <input id="customer_id" type="number" formControlName="customer_id" style="width: 10ch;">
-    
+
     @if(incidentForm.get('customer_id')?.touched && incidentForm.get('customer_id')?.invalid) {
     @if(incidentForm.get('customer_id')?.hasError('required')) {
     <br>
@@ -16,9 +16,13 @@
     }
     }
     <br><br>
+    @if(incidentForm.get('customer_id')?.touched) {
     <div> Razón Social: {{communServices.customer()?.full_name}}</div>
     <div> Teléfono de Contacto: {{communServices.customer()?.telephone}}</div>
     <br>
+    }
+
+
     <label for="title">Título</label>
     <br>
     <input id="title" type="text" formControlName="title" style="width: 50ch;">
@@ -90,7 +94,7 @@
     <div>Cargando...</div>
     }
     @if(communServices.error()) {
-        <div>{{communServices.error()}}</div>
+    <div>{{communServices.error()}}</div>
     }
 
 

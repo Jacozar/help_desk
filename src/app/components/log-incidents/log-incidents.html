@@ -1,0 +1,33 @@
+<h3>Histórico de la incidencia</h3>
+
+@if(communServices.loading()) {
+<p>Cargando histórico...</p>
+}
+
+@if(communServices.error()) {
+<p style="color: red;">{{communServices.error()}}</p>
+}
+
+@for(log of communServices.incidentLogs(); track log.id) {
+<table>
+    <thead>
+        <tr>
+            <th>Fecha y Hora</th>
+            <th>Estado</th>
+            <th>Role</th>
+            <th>Usuario</th>
+            <th>Comentarios</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr style="border: solid 1px gray;">
+            <td>{{log.date_time}}</td>
+            <td>{{log.status}}</td>
+            <td>{{log.id_role_comment}}</td>
+            <td>{{log.id_user_comment}}</td>
+            <td>{{log.comments}}</td>
+        </tr>
+    </tbody>
+
+</table>
+}
