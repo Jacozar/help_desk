@@ -20,7 +20,13 @@
 <p><strong>Gestionado por Id:</strong><strong></strong> {{communServices.inciden()?.dispatcher_id}} - {{communServices.dispatcher()?.email}}</p>
 <p><strong>Tratado por Id:</strong> {{communServices.inciden()?.resolutor_id}} - {{communServices.resolutor()?.email}}</p>
 <hr>
+@if(authServices.userRole()==='dispatcher') {
+
+<hr>
+}
 <button [routerLink]="['/incidents']">volver al listado</button>
+
+<app-new-comments></app-new-comments>
 
 <app-log-incidents [incidentId]="communServices.inciden()?.id || 0"></app-log-incidents>
 

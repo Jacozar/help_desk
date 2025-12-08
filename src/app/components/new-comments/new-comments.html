@@ -1,0 +1,14 @@
+<hr>
+<form [formGroup]="commentsForm" (ngSubmit)="onSubmit()">
+    
+    <div>
+        <label for="comments">Añadir nuevo comentario</label>
+        <br>
+        <textarea id="comments" formControlName="comments" rows="4" cols="50" placeholder="Escribe tu comentario aquí..."></textarea>
+    </div>
+
+    <div>
+        <button type="submit" [disabled]="commentsForm.invalid">Añadir comentario</button>
+    </div>  
+</form>
+<hr>

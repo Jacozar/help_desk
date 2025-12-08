@@ -5,10 +5,13 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { CommunServices } from '../../services/commun-services';
 import { LogIncidents } from '../log-incidents/log-incidents';
+import { NewComments } from '../new-comments/new-comments';
+
+
 
 @Component({
   selector: 'app-detail-incidents',
-  imports: [RouterLink, LogIncidents], // importante agregar LogIncidents aquí
+  imports: [RouterLink, LogIncidents, NewComments], // importante agregar LogIncidents aquí
   templateUrl: './detail-incidents.html',
   styleUrl: './detail-incidents.css',
 })

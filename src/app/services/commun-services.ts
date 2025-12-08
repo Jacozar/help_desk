@@ -275,44 +275,49 @@ export class CommunServices {
     })
   }
 
-  createNewIncidentLog(newIncident: Incident, newComment?: string) {
+  createNewIncidentLog(newIncident: Incident) {
 
     this._loading.set(true)
     this._error.set(null)
 
-    let commentsUser = 'Nueva incidencia creada'
-
-    if (newComment) {
-      commentsUser = newComment;
-    }
-
     const userId = this.authServices.userId()
-    if (userId) this.loadUserId(userId);
-
-    const commentUser = this._user()?.email
     const commentRole = this.authServices.userRole()
 
-
-
-    // Mucho cuidado con esta construcción
-    const newIncidentLog = {
-      ...newIncident,
-      incident_id: newIncident.id,
-      comments: commentsUser,
-      id_user_comment: commentUser || '',
-      id_role_comment: commentRole || ''
+    if (!userId) {
+      this._error.set('No hay usuario autenticado');
+      this._loading.set(false);
+      return;
     }
 
-    this.incidentService.createIncidentLog(newIncidentLog).subscribe({
-      next: (response) => {
-        this._loading.set(false);
-      }
+    // Cargar usuario y esperar a que termine antes de crear el log
+    this.userServices.getUserById(userId).subscribe({
+      next: (user) => {
+        const commentUser = user.email;
 
-      , error: (err) => {
-        this._error.set('Error cargando incidencia en el histórico');
+        // Mucho cuidado con esta construcción
+        const newIncidentLog = {
+          ...newIncident,
+          incident_id: newIncident.id,
+          id_user_comment: commentUser || '',
+          id_role_comment: commentRole || ''
+        }
+
+        this.incidentService.createIncidentLog(newIncidentLog).subscribe({
+          next: (response) => {
+            this._loading.set(false);
+          }
+
+          , error: (err) => {
+            this._error.set('Error cargando incidencia en el histórico');
+            this._loading.set(false);
+          }
+        })
+      },
+      error: (err) => {
+        this._error.set('Error cargando usuario para el log');
         this._loading.set(false);
       }
-    })
+    });
 
   }
 
@@ -332,6 +337,58 @@ export class CommunServices {
       }
 
     })
+  }
+
+  updateIncident(updatedIncident: Incident) {
+    this._loading.set(true);
+    this._error.set(null);
+
+    this.incidentService.updateIncident(updatedIncident.id, updatedIncident).subscribe({
+      next: response => {
+        this.createNewIncidentLog(response);
+        this._incidents.update(incidents => 
+          incidents.map(inc => inc.id === response.id ? response : inc)
+        );
+        this._incident.set(response);
+        this._loading.set(false);
+        this.router.navigate(['/incidents', response.id]);
+      }
+      , error: err => {
+        this._error.set('Error actualizando la incidencia');
+        this._loading.set(false);
+        console.error('Error actualizando la incidencia:', err);
+      }
+    })
 
   }
+
+  addNewComment(newLogEntry: any) {
+    this._loading.set(true);
+    this._error.set(null);
+
+    // Añadir fecha y hora actual
+    const logEntryWithDate = {
+      ...newLogEntry,
+      date_time: new Date().toISOString()
+    };
+
+    this.incidentService.createIncidentLog(logEntryWithDate).subscribe({
+      next: (response) => {
+        this._loading.set(false);
+        // Recargar los logs de la incidencia
+        if(newLogEntry.incident_id) {
+          this.loadLogIncidentsById(newLogEntry.incident_id);
+        }
+      },
+      error: (err) => {
+        this._error.set('Error añadiendo comentario');
+        this._loading.set(false);
+        console.error('Error añadiendo comentario:', err);
+      }
+    });
+  }
+
+
+
+
 }
