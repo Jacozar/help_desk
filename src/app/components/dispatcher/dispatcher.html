@@ -1,0 +1,12 @@
+<h3>Opciones del Gestor</h3>
+
+<form [formGroup]="dispatcherForm" (ngSubmit)="onSubmit()">
+    <label for="priority">Prioridad:</label>
+    <select id="priority" formControlName="priority" [value]="communServices.inciden()?.priority">
+        <option value="baja">Baja</option>
+        <option value="media">Media</option>
+        <option value="alta">Alta</option>
+    </select>
+
+    <button type="submit" [disabled]="dispatcherForm.invalid">Actualizar</button>
+</form>

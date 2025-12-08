@@ -21,12 +21,15 @@
 <p><strong>Tratado por Id:</strong> {{communServices.inciden()?.resolutor_id}} - {{communServices.resolutor()?.email}}</p>
 <hr>
 @if(authServices.userRole()==='dispatcher') {
-
+<app-dispatcher></app-dispatcher>
 <hr>
 }
 <button [routerLink]="['/incidents']">volver al listado</button>
 
-<app-new-comments></app-new-comments>
+<app-new-comments></app-new-comments> 
 
+
+<!-- Clave para la correcta visualización del histórico de cada incidencia-->
+ <!-- Al ser este un componente hijo, su padre le pasa el id-->
 <app-log-incidents [incidentId]="communServices.inciden()?.id || 0"></app-log-incidents>
 

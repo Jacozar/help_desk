@@ -55,7 +55,6 @@ export class NewComments implements OnInit {
             id_role_comment: this.authServices.userRole() || ''
           };
           
-          console.log('Enviando comentario:', newLogEntry);
           this.communServices.addNewComment(newLogEntry);
           
           // Reset solo del campo comments, no de todo el formulario

@@ -9,7 +9,7 @@ import { CommunServices } from '../../services/commun-services';
 })
 export class LogIncidents implements OnInit{
 
-  @Input() incidentId!: number; // Recibe el ID del incidente como entrada
+  @Input() incidentId!: number; // Recibe el ID del incidente como entrada (se lo evcia su padre)
 
   constructor(
     public communServices: CommunServices

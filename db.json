@@ -187,6 +187,70 @@
       "id_role_comment": "agent",
       "date_time": "2025-12-08T14:42:55.403Z",
       "id": 8
+    },
+    {
+      "incident_id": 3,
+      "title": "test2",
+      "status": "abierto",
+      "category": "hardware",
+      "customer_id": 3,
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "priority": "media",
+      "comments": "nuevo comentario de gestor",
+      "id_user_comment": "juan@helpdesk.com",
+      "id_role_comment": "dispatcher",
+      "date_time": "2025-12-08T14:44:03.327Z",
+      "id": 9
+    },
+    {
+      "incident_id": 3,
+      "title": "test2",
+      "status": "asignado",
+      "category": "hardware",
+      "customer_id": 3,
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "date_time": "2025-12-08T14:13:17.965Z",
+      "priority": "media",
+      "comments": "wqadqwerq",
+      "id_user_comment": "juan@helpdesk.com",
+      "id_role_comment": "dispatcher",
+      "id": 10
+    },
+    {
+      "incident_id": 3,
+      "title": "test2",
+      "status": "abierto",
+      "category": "hardware",
+      "customer_id": 3,
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "priority": "media",
+      "comments": "ewerwerw",
+      "id_user_comment": "juan@helpdesk.com",
+      "id_role_comment": "dispatcher",
+      "date_time": "2025-12-08T15:54:02.472Z",
+      "id": 11
+    },
+    {
+      "incident_id": 3,
+      "title": "test2",
+      "status": "abierto",
+      "category": "hardware",
+      "customer_id": 3,
+      "agent_id": 1,
+      "dispatcher_id": "",
+      "resolutor_id": "",
+      "priority": "media",
+      "comments": "aaaaaaa",
+      "id_user_comment": "juan@helpdesk.com",
+      "id_role_comment": "dispatcher",
+      "date_time": "2025-12-08T15:54:09.670Z",
+      "id": 12
     }
   ],
   "incidents": [
@@ -228,7 +292,8 @@
       "agent_id": 1,
       "dispatcher_id": "",
       "resolutor_id": "",
-      "id": 3
+      "id": 3,
+      "comments": "asASa"
     }
   ]
 }

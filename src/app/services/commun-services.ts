@@ -275,6 +275,10 @@ export class CommunServices {
     })
   }
 
+  // revisar 1000 veces
+  // Este es el método más importante de todo el código
+  // entenderlo muy bien
+
   createNewIncidentLog(newIncident: Incident) {
 
     this._loading.set(true)
@@ -289,8 +293,10 @@ export class CommunServices {
       return;
     }
 
+
+    // Método MUY IMPORTANTE entenderlo MUY BIEN
     // Cargar usuario y esperar a que termine antes de crear el log
-    this.userServices.getUserById(userId).subscribe({
+    this.userServices.getUserById(userId).subscribe({ // imprescindible suscribirse
       next: (user) => {
         const commentUser = user.email;
 
@@ -346,8 +352,8 @@ export class CommunServices {
     this.incidentService.updateIncident(updatedIncident.id, updatedIncident).subscribe({
       next: response => {
         this.createNewIncidentLog(response);
-        this._incidents.update(incidents => 
-          incidents.map(inc => inc.id === response.id ? response : inc)
+        this._incidents.update(incidents =>
+          incidents.map(inc => inc.id === response.id ? response : inc) // linea de codigo CLAVEEEEEE
         );
         this._incident.set(response);
         this._loading.set(false);
@@ -376,7 +382,7 @@ export class CommunServices {
       next: (response) => {
         this._loading.set(false);
         // Recargar los logs de la incidencia
-        if(newLogEntry.incident_id) {
+        if (newLogEntry.incident_id) {
           this.loadLogIncidentsById(newLogEntry.incident_id);
         }
       },
