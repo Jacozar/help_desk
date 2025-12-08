@@ -7,6 +7,10 @@
         <option value="media">Media</option>
         <option value="alta">Alta</option>
     </select>
-
+    <br>
+<label for="comments">Comentarios:</label>
+    <br>
+    <textarea id="comments" rows="4" cols="49" formControlName="comments" [value]="communServices.inciden()?.comments"></textarea>
+    <br>
     <button type="submit" [disabled]="dispatcherForm.invalid">Actualizar</button>
 </form>

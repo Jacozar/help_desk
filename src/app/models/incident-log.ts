@@ -1,5 +1,5 @@
 export interface IncidentLog {
-    id: number,
+    id?: number,
     incident_id: number,
     title: string,
     descriptiont: string,

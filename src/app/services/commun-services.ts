@@ -258,11 +258,11 @@ export class CommunServices {
     this._loading.set(true);
     this._error.set(null);
 
+
     this.incidentService.createIncident(newIncident).subscribe({
       next: (response) => {
         this._incidents.update(incidents => [...incidents, response]);
         this._loading.set(false);
-
         this.createNewIncidentLog(response);
 
         this.router.navigate(['/incidents']);
@@ -300,27 +300,34 @@ export class CommunServices {
       next: (user) => {
         const commentUser = user.email;
 
+
+        const {id, ...restOfIncident } = newIncident;
+
         // Mucho cuidado con esta construcción
         const newIncidentLog = {
-          ...newIncident,
+          ...restOfIncident,
           incident_id: newIncident.id,
           id_user_comment: commentUser || '',
           id_role_comment: commentRole || ''
         }
+        console.log(newIncidentLog);
 
         this.incidentService.createIncidentLog(newIncidentLog).subscribe({
           next: (response) => {
+            
             this._loading.set(false);
           }
 
           , error: (err) => {
             this._error.set('Error cargando incidencia en el histórico');
+            console.error('Error cargando incidencia en el histórico: ', err);
             this._loading.set(false);
           }
         })
       },
       error: (err) => {
         this._error.set('Error cargando usuario para el log');
+        console.error('Error cargando usuario para el log: ', err);
         this._loading.set(false);
       }
     });
@@ -351,13 +358,14 @@ export class CommunServices {
 
     this.incidentService.updateIncident(updatedIncident.id, updatedIncident).subscribe({
       next: response => {
-        this.createNewIncidentLog(response);
         this._incidents.update(incidents =>
           incidents.map(inc => inc.id === response.id ? response : inc) // linea de codigo CLAVEEEEEE
         );
         this._incident.set(response);
         this._loading.set(false);
-        this.router.navigate(['/incidents', response.id]);
+        console.log('Lo que mandamos al log cuando actualizamos una incidencia : ', response);
+        this.createNewIncidentLog(response);
+
       }
       , error: err => {
         this._error.set('Error actualizando la incidencia');

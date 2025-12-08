@@ -33,7 +33,7 @@ export class IncidentsServices {
     return this.http.post<Incident>(this.apiURL, newIncident);
   }
 
-  createIncidentLog(newLogEntry: Incident): Observable<IncidentLog> { // cuando creaamos una nueva indicencia, debe añadirla a la tabla log
+  createIncidentLog(newLogEntry: IncidentLog): Observable<IncidentLog> { // cuando creaamos una nueva indicencia, debe añadirla a la tabla log
     return this.http.post<IncidentLog>(this.logURL, newLogEntry);
   }
 

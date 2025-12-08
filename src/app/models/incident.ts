@@ -1,5 +1,5 @@
 export interface Incident {
-    id: number,
+    id?: number,
     title: string,
     descriptiont: string,
     status: string,
