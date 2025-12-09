@@ -37,7 +37,7 @@ export class IncidentsServices {
     return this.http.post<IncidentLog>(this.logURL, newLogEntry);
   }
 
-  updateIncident(id: number, updatedIncident: Incident): Observable<Incident> {
+  updateIncident(id: number, updatedIncident:Incident): Observable<Incident> {
     return this.http.patch<Incident>(`${this.apiURL}/${id}`, updatedIncident);
   }
 

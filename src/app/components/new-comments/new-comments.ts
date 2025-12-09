@@ -40,7 +40,7 @@ export class NewComments implements OnInit {
         
         if(currentIncident) {
           const newLogEntry = {
-            incident_id: currentIncident.id,
+            incident_id: currentIncident.id!,
             title: currentIncident.title,
             descriptiont: currentIncident.descriptiont,
             status: currentIncident.status,
@@ -50,6 +50,7 @@ export class NewComments implements OnInit {
             dispatcher_id: currentIncident.dispatcher_id,
             resolutor_id: currentIncident.resolutor_id,
             priority: currentIncident.priority,
+            date_time: new Date().toISOString(),
             comments: this.commentsForm.value.comments,
             id_user_comment: this.authServices.userMail() || '',
             id_role_comment: this.authServices.userRole() || ''

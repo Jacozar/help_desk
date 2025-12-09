@@ -178,8 +178,9 @@ export class CommunServices {
   }
 
   loadIncidentById(id: number) {
-    this._loading.set(false);
+    this._loading.set(true);
     this._error.set(null);
+    this.loadLogIncidentsById(id);
     this.incidentService.getIncidentById(id).subscribe({
       next: (loadedIncident) => {
         this._incident.set(loadedIncident);
@@ -203,6 +204,7 @@ export class CommunServices {
         this._loading.set(false)
       }
     })
+
   }
 
 
@@ -279,7 +281,7 @@ export class CommunServices {
   // Este es el método más importante de todo el código
   // entenderlo muy bien
 
-  createNewIncidentLog(newIncident: Incident) {
+  createNewIncidentLog(currentIncident: Incident) {
 
     this._loading.set(true)
     this._error.set(null)
@@ -300,21 +302,27 @@ export class CommunServices {
       next: (user) => {
         const commentUser = user.email;
 
-
-        const {id, ...restOfIncident } = newIncident;
-
         // Mucho cuidado con esta construcción
-        const newIncidentLog = {
-          ...restOfIncident,
-          incident_id: newIncident.id,
-          id_user_comment: commentUser || '',
-          id_role_comment: commentRole || ''
-        }
-        console.log(newIncidentLog);
+        const newLogEntry = {
+          incident_id: currentIncident.id!,
+          title: currentIncident.title,
+          descriptiont: currentIncident.descriptiont,
+          status: currentIncident.status,
+          category: currentIncident.category,
+          customer_id: currentIncident.customer_id,
+          agent_id: currentIncident.agent_id,
+          dispatcher_id: currentIncident.dispatcher_id,
+          resolutor_id: currentIncident.resolutor_id,
+          priority: currentIncident.priority,
+          date_time: new Date().toISOString(),
+          comments: currentIncident.comments,
+          id_user_comment: this.authServices.userMail() || '',
+          id_role_comment: this.authServices.userRole() || ''
+        };
 
-        this.incidentService.createIncidentLog(newIncidentLog).subscribe({
+        this.incidentService.createIncidentLog(newLogEntry).subscribe({
           next: (response) => {
-            
+
             this._loading.set(false);
           }
 
@@ -356,7 +364,7 @@ export class CommunServices {
     this._loading.set(true);
     this._error.set(null);
 
-    this.incidentService.updateIncident(updatedIncident.id, updatedIncident).subscribe({
+    this.incidentService.updateIncident(updatedIncident.id!, updatedIncident).subscribe({
       next: response => {
         this._incidents.update(incidents =>
           incidents.map(inc => inc.id === response.id ? response : inc) // linea de codigo CLAVEEEEEE
@@ -376,7 +384,7 @@ export class CommunServices {
 
   }
 
-  addNewComment(newLogEntry: any) {
+  addNewComment(newLogEntry: IncidentLog) {
     this._loading.set(true);
     this._error.set(null);
 

@@ -59,6 +59,7 @@ export class Dispatcher implements OnInit {
             id_user_comment: this.authServices.userMail() || '',
             id_role_comment: this.authServices.userRole() || ''
           };
+          //this.communServices.createNewIncidentLog(newLogEntry);
         
         }
       }
