@@ -411,6 +411,20 @@ export class CommunServices {
   }
 
 
+  addNewEntryLog(newEntry: IncidentLog) {
+    this._loading.set(true);
+    this._error.set(null);
 
-
+    this.incidentService.createIncidentLog(newEntry).subscribe({
+      next: (response) => {
+        this._incidentLogs.update(log => [...log, response])
+        this._loading.set(false);
+      }
+      , error: err => {
+        this._error.set('Error añadiendo al histórico');
+        this._loading.set(false);
+        console.error('Error añadiendo al histórico:', err);
+      }
+    })
+  }
 }
