@@ -19,7 +19,7 @@
 <p><strong>Cliente Razón Social: </strong>{{communServices.customer()?.full_name}} </p>
 <p><strong>Cliente Contacto:</strong> {{communServices.customer()?.telephone}} </p>
 <p><strong>Creado por Id:</strong>{{communServices.inciden()?.agent_id}} - {{communServices.agent()?.email}}</p>
-<p><strong>Gestionado por Id:</strong><strong></strong> {{communServices.inciden()?.dispatcher_id}} - {{communServices.dispatcher()?.email}}</p>
+<p><strong>Gestionado por Id:</strong>{{communServices.inciden()?.dispatcher_id}} - {{communServices.dispatcher()?.email}}</p>
 <p><strong>Tratado por Id:</strong> {{communServices.inciden()?.resolutor_id}} - {{communServices.resolutor()?.email}}</p>
 <hr>
 @if(authServices.userRole()==='dispatcher') {

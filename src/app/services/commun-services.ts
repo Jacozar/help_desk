@@ -51,6 +51,10 @@ export class CommunServices {
   private _resolutor = signal<User | null>(null);
   private _agent = signal<User | null>(null);
 
+  private _dispatchers = signal<User[]>([]);
+  private _agents = signal<User[]>([]);
+  private _resolutors = signal<User[]>([])
+
   // Singals para uso de filters
   private _filterStatus = signal<string | null>(null)
   private _filterPriority = signal<string | null>(null)
@@ -68,6 +72,9 @@ export class CommunServices {
   public readonly resolutor = this._resolutor.asReadonly();
   public readonly agent = this._agent.asReadonly();
   public readonly incidentLogs = this._incidentLogs.asReadonly();
+  public readonly agents = this._agents.asReadonly();
+  public readonly dispatchers = this._dispatchers.asReadonly();
+  public readonly resolutors = this._resolutors.asReadonly();
 
   //signals de filtros
   public readonly filterStatus = this._filterStatus.asReadonly()
@@ -83,6 +90,8 @@ export class CommunServices {
   public inProgressIncidents = computed(() => this._incidents().filter(i => i.status === 'en_proceso').length)
   public solvedIncidents = computed(() => this._incidents().filter(i => i.status === 'resuelto').length)
   public closedIncidents = computed(() => this._incidents().filter(i => i.status === 'cerrado').length)
+
+;
 
   // Computed para filtrado
   public filterIncidents = computed(() => {
@@ -246,7 +255,6 @@ export class CommunServices {
             this._resolutor.set(user);
             break
         }
-
       }
       , error: (err) => {
         this._error.set('Error cargando usuario');
@@ -255,6 +263,40 @@ export class CommunServices {
       }
     })
   }
+
+  loadUsers() {
+    this._loading.set(true);
+    this._error.set(null);
+
+    this.userServices.getAllUsers().subscribe({
+      next: users => { 
+        const resolutors = users.filter(u=>u.role==='resolutor')
+        this._resolutors.set(resolutors)
+
+        const agents = users.filter(u=>u.role==='agent')
+        this._agents.set(agents)
+
+        const dispatchers = users.filter(u=>u.role==='dispatcher')
+        this._dispatchers.set(dispatchers)
+
+
+      }
+
+
+      ,error: (err) => {
+         this._error.set('Error cargando usuarios');
+        console.error('Error cargando usuarios: ', err);
+        this._loading.set(false);
+      }
+
+    })
+
+
+
+  }
+  
+ 
+
 
   createIncident(newIncident: Incident) {
     this._loading.set(true);
@@ -315,7 +357,7 @@ export class CommunServices {
           resolutor_id: currentIncident.resolutor_id,
           priority: currentIncident.priority,
           date_time: new Date().toISOString(),
-          comments: currentIncident.comments,
+          comments: 'Nueva incidencia abierta',
           id_user_comment: this.authServices.userMail() || '',
           id_role_comment: this.authServices.userRole() || ''
         };
@@ -363,7 +405,7 @@ export class CommunServices {
   updateIncident(updatedIncident: Incident) {
     this._loading.set(true);
     this._error.set(null);
-
+    console.log("solicitada actualiación",updatedIncident)
     this.incidentService.updateIncident(updatedIncident.id!, updatedIncident).subscribe({
       next: response => {
         this._incidents.update(incidents =>
@@ -372,6 +414,11 @@ export class CommunServices {
         this._incident.set(response);
         this._loading.set(false);
         console.log('Lo que mandamos al log cuando actualizamos una incidencia : ', response);
+
+
+
+        // IMPORTANTE
+        // esto no es correcto
         this.createNewIncidentLog(response);
 
       }
@@ -411,20 +458,43 @@ export class CommunServices {
   }
 
 
-  addNewEntryLog(newEntry: IncidentLog) {
-    this._loading.set(true);
-    this._error.set(null);
+  updateIncidentLog(currentIncident: Incident, newComments: string) {
 
-    this.incidentService.createIncidentLog(newEntry).subscribe({
+    this._loading.set(true)
+    this._error.set(null)
+
+    const newIncidentLog = {
+      incident_id: currentIncident.id!,
+      title: currentIncident.title,
+      descriptiont: currentIncident.descriptiont,
+      status: currentIncident.status,
+      category: currentIncident.category,
+      customer_id: currentIncident.customer_id,
+      agent_id: currentIncident.agent_id,
+      dispatcher_id: currentIncident.dispatcher_id,
+      resolutor_id: currentIncident.resolutor_id,
+      priority: currentIncident.priority,
+      date_time: new Date().toISOString(),
+      comments: newComments,
+      id_user_comment: this.authServices.userMail() || '',
+      id_role_comment: this.authServices.userRole() || ''
+    }
+
+
+    this.incidentService.createIncidentLog(newIncidentLog).subscribe({
       next: (response) => {
-        this._incidentLogs.update(log => [...log, response])
+        this._incidentLogs.update(incidentsLog => [...incidentsLog, response])
         this._loading.set(false);
       }
-      , error: err => {
-        this._error.set('Error añadiendo al histórico');
+      , error: (err) => {
+        this._error.set('Error añadiendo actualización al histórico');
         this._loading.set(false);
-        console.error('Error añadiendo al histórico:', err);
+        console.error('Error añadiendo actualización al histórico:', err);
       }
     })
   }
+
+
+
+
 }

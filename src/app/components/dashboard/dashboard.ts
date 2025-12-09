@@ -16,6 +16,7 @@ export class Dashboard implements OnInit {
 
   ngOnInit(): void {
     this.communServices.loadIncidents();
+    this.communServices.loadUsers();
   }
 
 }

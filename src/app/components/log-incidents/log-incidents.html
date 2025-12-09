@@ -8,10 +8,11 @@
 <p style="color: red;">{{communServices.error()}}</p>
 }
 
-@for(log of communServices.incidentLogs(); track log.id) {
-<table>
+
+<table style="border-collapse: collapse;">
     <thead>
         <tr>
+            <th>Id</th>
             <th>Fecha y Hora</th>
             <th>Estado</th>
             <th>Prioridad</th>
@@ -21,7 +22,9 @@
         </tr>
     </thead>
     <tbody>
-        <tr style="border: solid 1px gray;">
+@for(log of communServices.incidentLogs(); track log.id) {        
+        <tr>
+            <td>{{log.incident_id}}</td>
             <td>{{log.date_time}}</td>
             <td>{{log.status}}</td>
             <td>{{log.priority}}</td>
@@ -29,7 +32,7 @@
             <td>{{log.id_user_comment}}</td>
             <td>{{log.comments}}</td>
         </tr>
+    }
     </tbody>
 
 </table>
-}
