@@ -1,8 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { AuthServices } from '../../services/auth-services';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { routes } from '../../app.routes';
-import { Router } from '@angular/router';
+import { Router } from '@angular/router';;
 
 @Component({
   selector: 'app-login',

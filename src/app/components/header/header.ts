@@ -12,7 +12,7 @@ export class Header {
 
   constructor(
     public authServices: AuthServices,
-    public router: Router,
+    private router: Router,
   ) { }
 
   logout() {

@@ -41,6 +41,31 @@ This will compile your project and store the build artifacts in the `dist/` dire
 To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
 
 ```bash
+## Publicación y Despliegue
+
+Para publicar y desplegar esta aplicación Angular, sigue estos pasos:
+
+1. **Instalación de dependencias**
+	- Ejecuta `npm install` para instalar todas las dependencias necesarias.
+
+2. **Compilación de la aplicación**
+	- Ejecuta `ng build` para generar los archivos de producción en la carpeta `dist/`.
+
+3. **Despliegue en servidor web**
+	- Copia el contenido de la carpeta `dist/gestor-incidencias-app` al directorio público de tu servidor web (por ejemplo, Apache, Nginx o servicios cloud como Vercel, Netlify, Firebase Hosting, etc.).
+
+4. **Configuración del entorno**
+	- Asegúrate de configurar correctamente las variables de entorno y endpoints de la API en el archivo de configuración correspondiente.
+
+5. **Backend/API**
+	- Si la aplicación depende de un backend (por ejemplo, el archivo `server.js`), sigue las instrucciones para instalar dependencias y ejecutarlo, y asegúrate de que esté accesible desde la app.
+
+6. **Revisión final**
+	- Verifica que no haya datos sensibles en el repositorio antes de publicar.
+	- Comprueba que la aplicación funciona correctamente en el entorno de producción.
+
+7. **Documentación adicional**
+	- Para más detalles sobre la estructura del proyecto y configuración, consulta el archivo `ESTRUCTURA_PROYECTO.md`.
 ng test
 ```
 

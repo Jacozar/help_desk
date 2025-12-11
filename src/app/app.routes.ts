@@ -9,6 +9,7 @@ import { CreateIncident } from './components/create-incident/create-incident';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
+    { path: 'about', loadComponent: () => import('./components/about/about').then(m=>m.About)}, // carga lazy
     { path: 'login', component: Login },
     { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
     { path: 'incidents', component: ListIncidents, canActivate: [authGuard] },

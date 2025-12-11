@@ -171,6 +171,23 @@
       "id_user_comment": "juan@helpdesk.com",
       "id_role_comment": "dispatcher",
       "id": 7
+    },
+    {
+      "incident_id": 1,
+      "title": "Sobremesa no enciende",
+      "descriptiont": "El equipo de sobremesa no enciende al pulsar el botón",
+      "status": "asignado",
+      "category": "hardware",
+      "customer_id": 1,
+      "agent_id": 1,
+      "dispatcher_id": null,
+      "resolutor_id": 1,
+      "priority": "alta",
+      "date_time": "2025-12-10T10:42:36.106Z",
+      "comments": "nuevo comentario",
+      "id_user_comment": "laura@helpdesk.com",
+      "id_role_comment": "agent",
+      "id": 8
     }
   ],
   "incidents": [
